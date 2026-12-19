@@ -26,13 +26,13 @@ const events = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-[#09220b]">
+    <main className="min-h-screen overflow-x-hidden bg-white text-[#09220b]">
 
 
 
 
       {/* HEADER */}
-      <header className="grid min-h-[76px] grid-cols-[1fr_auto_1fr] items-center bg-white px-6 md:min-h-[5.5vw] md:px-[3.1vw]">
+      <header className="relative flex min-h-[68px] items-center justify-between bg-white px-4 md:grid md:min-h-[5.5vw] md:grid-cols-[1fr_auto_1fr] md:px-[3.1vw]">
 
         {/* SPB LOGO */}
         <a href="#home" className="flex items-center">
@@ -41,13 +41,13 @@ export default function Home() {
             alt="S P Balasubrahmanyam"
             width={300}
             height={100}
-            className="h-auto w-[200px] object-contain brightness-0 md:w-[16.5vw]"
+            className="h-auto w-[155px] object-contain brightness-0 sm:w-[190px] md:w-[16.5vw]"
             priority
           />
         </a>
 
         {/* NAVIGATION */}
-        <nav className="flex items-center gap-6 whitespace-nowrap font-[family-name:var(--font-dm-sans)] text-[15px] font-normal tracking-[-0.02em] text-[#09220b] md:gap-[2.4vw] md:text-[1.25vw]">
+        <nav className="hidden items-center gap-6 whitespace-nowrap font-[family-name:var(--font-dm-sans)] text-[15px] font-normal tracking-[-0.02em] text-[#09220b] md:flex md:gap-[2.4vw] md:text-[1.25vw]">
           <a href="#home">Home</a>
 
           <a href="#legacy" className="flex items-center gap-1.5 md:gap-[0.35vw]">
@@ -75,14 +75,38 @@ export default function Home() {
         </nav>
 
         {/* HEADER BUTTONS */}
-        <div className="flex items-center justify-end gap-2.5 font-[family-name:var(--font-dm-sans)] md:gap-[0.75vw]">
-          <button className="whitespace-nowrap rounded-full border border-[#087f0c] px-5 py-2 text-[14px] font-semibold leading-none tracking-[-0.01em] text-[#09220b] md:px-[1.55vw] md:py-[0.72vw] md:text-[1.06vw]">
+        <div className="flex items-center justify-end gap-2 font-[family-name:var(--font-dm-sans)] md:gap-[0.75vw]">
+          <button className="hidden whitespace-nowrap rounded-full border border-[#087f0c] px-4 py-2 text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#09220b] sm:inline-flex md:px-[1.55vw] md:py-[0.72vw] md:text-[1.06vw]">
             Make Donation
           </button>
 
-          <button className="whitespace-nowrap rounded-full bg-[#087f0c] px-5 py-2 text-[14px] font-semibold leading-none tracking-[-0.01em] text-white md:px-[1.55vw] md:py-[0.72vw] md:text-[1.06vw]">
+          <button className="whitespace-nowrap rounded-full bg-[#087f0c] px-4 py-2 text-[13px] font-semibold leading-none tracking-[-0.01em] text-white md:px-[1.55vw] md:py-[0.72vw] md:text-[1.06vw]">
             Contact Us
           </button>
+
+          {/* MOBILE MENU */}
+          <details className="relative md:hidden">
+            <summary
+              aria-label="Open menu"
+              className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-[#087f0c]/30 text-[#09220b]"
+            >
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              </svg>
+            </summary>
+            <div className="absolute right-0 top-12 z-50 w-56 rounded-2xl border border-gray-200 bg-white p-4 font-[family-name:var(--font-dm-sans)] text-[15px] text-[#09220b] shadow-lg">
+              <div className="flex flex-col gap-3">
+                <a href="#home">Home</a>
+                <a href="#awards">SPB&apos;s Legacy</a>
+                <a href="#foundation">The Foundation</a>
+                <a href="#foundation">Get Involved</a>
+                <a href="#home">Blogs</a>
+                <button className="mt-1 w-full rounded-full border border-[#087f0c] px-4 py-2 text-[13px] font-semibold text-[#09220b] sm:hidden">
+                  Make Donation
+                </button>
+              </div>
+            </div>
+          </details>
         </div>
 
       </header>
@@ -93,23 +117,23 @@ export default function Home() {
       {/* HERO SECTION */}
       <section
         id="home"
-        className="overflow-hidden bg-white pb-10 pt-[72px] text-center md:pb-12 md:pt-[86px]"
+        className="overflow-hidden bg-white pb-6 pt-8 text-center md:pb-12 md:pt-[86px]"
       >
 
         {/* TAGLINE */}
-        <div className="flex items-center justify-center gap-4 md:gap-[1.4vw]">
-          <span className="h-3.5 w-3.5 rotate-45 bg-[#0b7a13] md:h-[1.1vw] md:w-[1.1vw]"></span>
+        <div className="flex items-center justify-center gap-2.5 px-4 sm:gap-4 md:gap-[1.4vw]">
+          <span className="h-2.5 w-2.5 shrink-0 rotate-45 bg-[#0b7a13] sm:h-3.5 sm:w-3.5 md:h-[1.1vw] md:w-[1.1vw]"></span>
 
-          <p className="font-[family-name:var(--font-dm-sans)] text-lg font-normal tracking-[0.005em] text-[#09220b] md:text-[1.74vw]">
+          <p className="font-[family-name:var(--font-dm-sans)] text-[13px] font-normal tracking-[0.005em] text-[#09220b] sm:text-base md:text-[1.74vw]">
             THE JOURNEY OF A VOICE THAT LIVES ON
           </p>
 
-          <span className="h-3.5 w-3.5 rotate-45 bg-[#0b7a13] md:h-[1.1vw] md:w-[1.1vw]"></span>
+          <span className="h-2.5 w-2.5 shrink-0 rotate-45 bg-[#0b7a13] sm:h-3.5 sm:w-3.5 md:h-[1.1vw] md:w-[1.1vw]"></span>
         </div>
 
 
         {/* MAIN HEADING */}
-        <h1 className="mx-auto mt-5 w-full px-4 font-[family-name:var(--font-cormorant)] text-5xl font-medium leading-[1.08] tracking-[-0.01em] text-[#09220b] md:mt-[1.4vw] md:text-[5.47vw]">
+        <h1 className="mx-auto mt-4 w-full px-3 font-[family-name:var(--font-cormorant)] text-[6.8vw] font-medium leading-[1.08] tracking-[-0.01em] text-[#09220b] sm:px-4 md:mt-[1.4vw] md:text-[5.47vw]">
           <span className="block md:whitespace-nowrap">
             SRIPATHI PANDITARADHYULA
           </span>
@@ -121,14 +145,14 @@ export default function Home() {
 
 
         {/* BIRTH AND REMEMBRANCE DETAILS */}
-        <div className="mt-10 px-4 font-[family-name:var(--font-dm-sans)] text-[14px] font-semibold leading-[1.35] tracking-[-0.01em] text-[#6b706b] md:mt-14 md:text-[1.22vw]">
+        <div className="mt-6 px-4 font-[family-name:var(--font-dm-sans)] text-[11px] font-semibold leading-[1.35] tracking-[-0.01em] text-[#6b706b] sm:text-[13px] md:mt-14 md:text-[1.22vw]">
           <p>BORN JUNE 4, 1946, NELLORE, INDIA</p>
           <p>REMEMBERED SEPTEMBER 25, 2020, CHENNAI, INDIA</p>
         </div>
 
 
         {/* SIX MOVIE POSTERS */}
-        <div className="mx-auto mt-10 w-full px-2 md:mt-12 md:px-3">
+        <div className="mx-auto mt-6 w-full px-2 md:mt-12 md:px-3">
           <Image
             src="/images/movie-gallery.webp"
             alt="Six movie posters celebrating S. P. Balasubrahmanyam"
@@ -147,15 +171,17 @@ export default function Home() {
 
 
       {/* BELOVED FANS */}
-      <section className="relative min-h-[600px] overflow-hidden bg-[#160d0a] -mt-[120px] md:aspect-[1440/838] md:min-h-0">
+      <section className="relative -mt-6 min-h-[540px] overflow-hidden bg-[#160d0a] sm:-mt-14 md:-mt-[120px] md:aspect-[1440/838] md:min-h-0">
         <Image
           src="/images/hero-spb.webp"
           alt="S. P. Balasubrahmanyam singing on stage"
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-[28%_top] md:object-center"
         />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/20 md:hidden" />
 
         {/* TORN PAPER TOP EDGE */}
         <Image
@@ -164,26 +190,26 @@ export default function Home() {
           width={1958}
           height={95}
           priority
-          className="pointer-events-none absolute left-0 top-0 z-10 h-[46px] w-full select-none object-cover object-bottom md:h-[4.2vw]"
+          className="pointer-events-none absolute left-0 top-0 z-10 h-[28px] w-full select-none object-cover object-bottom sm:h-[38px] md:h-[4.2vw]"
         />
 
-        <div className="relative z-20 px-6 pb-16 pt-28 md:absolute md:left-[61.5%] md:top-[34%] md:w-[31.5%] md:p-0">
-          <h2 className="mb-5 font-[family-name:var(--font-cormorant)] text-[34px] font-normal leading-[1.15] text-white md:mb-[1.35vw] md:text-[2.75vw]">
+        <div className="relative z-20 px-5 pb-12 pt-52 sm:px-8 sm:pt-64 md:absolute md:left-[61.5%] md:top-[34%] md:w-[31.5%] md:p-0">
+          <h2 className="mb-3 font-[family-name:var(--font-cormorant)] text-[32px] font-normal leading-[1.15] text-white sm:text-[36px] md:mb-[1.35vw] md:text-[2.75vw]">
             Beloved Fans,
           </h2>
 
-          <p className="font-[family-name:var(--font-dm-sans)] text-[17px] font-normal leading-[1.42] text-white/95 md:text-[1.32vw]">
+          <p className="font-[family-name:var(--font-dm-sans)] text-[15px] font-normal leading-[1.45] text-white/95 sm:text-[16px] md:text-[1.32vw]">
             I take this opportunity to thank you all for your affection,
             encouragement and support showered on me all throughout my
             career. I know how much you all deserve in my success. My
             career is always highlighted by your support, affection,
             sensitive suggestions and sensible criticism. I am completely
             lost without your support. Please consider this message as
-            <br />
+            <br className="hidden md:inline" />{" "}
             my personal appreciation for your love and affection.
           </p>
 
-          <p className="mt-5 font-[family-name:var(--font-dm-sans)] text-[17px] font-normal leading-[1.42] text-white/95 md:mt-[1.4vw] md:text-[1.32vw]">
+          <p className="mt-4 font-[family-name:var(--font-dm-sans)] text-[15px] font-normal leading-[1.45] text-white/95 sm:text-[16px] md:mt-[1.4vw] md:text-[1.32vw]">
             My family and I, bow our heads in gratitude to one and all
             for your support and blessings.
           </p>
@@ -223,43 +249,45 @@ export default function Home() {
           </g>
         </svg>
 
-        <div className="relative z-10 flex h-full flex-col justify-between gap-10 md:block">
-          {/* Top-left young SPB photo */}
-          <div className="w-[160px] md:absolute md:left-0 md:top-[6.8vw] md:w-[13vw]">
-            <Image
-              src="/images/spb-young.webp"
-              alt="Young S. P. Balasubrahmanyam"
-              width={188}
-              height={204}
-              className="h-auto w-full object-cover"
-            />
-          </div>
-
-          {/* Center Chapter 1 heading */}
+        <div className="relative z-10 flex h-full flex-col gap-7 md:block">
+          {/* Center Chapter 1 heading (first on mobile, centered on desktop) */}
           <div className="text-center md:pt-[2.2vw]">
             <p className="font-[family-name:var(--font-dm-sans)] text-xs font-bold uppercase tracking-[0.02em] text-[#111111] md:text-[1.02vw]">
               CHAPTER 1
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-cormorant)] text-4xl font-normal leading-[1.08] text-[#111111] md:mt-[0.65vw] md:text-[2.75vw]">
+            <h2 className="mt-2 font-[family-name:var(--font-cormorant)] text-3xl font-normal leading-[1.08] text-[#111111] sm:text-4xl md:mt-[0.65vw] md:text-[2.75vw]">
               Early Life &amp;
               <br />
               Beginnings
             </h2>
           </div>
 
-          {/* Top-right SPB early life photo */}
-          <div className="w-full max-w-[320px] md:absolute md:right-0 md:top-0 md:w-[24.5vw] md:max-w-none">
-            <Image
-              src="/images/spb-early-life.webp"
-              alt="S. P. Balasubrahmanyam in his early years"
-              width={346}
-              height={357}
-              className="h-auto w-full object-cover"
-            />
+          <div className="grid grid-cols-2 items-center gap-4 md:contents">
+            {/* Top-left young SPB photo */}
+            <div className="w-full md:absolute md:left-0 md:top-[6.8vw] md:w-[13vw]">
+              <Image
+                src="/images/spb-young.webp"
+                alt="Young S. P. Balasubrahmanyam"
+                width={188}
+                height={204}
+                className="h-auto w-full object-cover"
+              />
+            </div>
+
+            {/* Top-right SPB early life photo */}
+            <div className="w-full md:absolute md:right-0 md:top-0 md:w-[24.5vw]">
+              <Image
+                src="/images/spb-early-life.webp"
+                alt="S. P. Balasubrahmanyam in his early years"
+                width={346}
+                height={357}
+                className="h-auto w-full object-cover"
+              />
+            </div>
           </div>
 
           {/* Bottom-left large quote */}
-          <p className="font-[family-name:var(--font-cormorant)] text-[28px] font-normal leading-[1.16] tracking-[-0.01em] text-[#111111] indent-16 md:absolute md:bottom-[2vw] md:left-0 md:w-[53%] md:text-[2.95vw] md:indent-[6.5vw]">
+          <p className="font-[family-name:var(--font-cormorant)] text-[24px] font-normal leading-[1.2] tracking-[-0.01em] text-[#111111] indent-8 sm:text-[28px] sm:indent-12 md:absolute md:bottom-[2vw] md:left-0 md:w-[53%] md:text-[2.95vw] md:leading-[1.16] md:indent-[6.5vw]">
             Known as one of India&apos;s most
             celebrated playback singers, S.P
             Balasubrahmanyam was an Indian singer,
@@ -343,21 +371,21 @@ export default function Home() {
             AWARDS &amp; ACHIEVEMENTS
           </p>
 
-          <h2 className="mt-5 font-[family-name:var(--font-cormorant)] text-4xl font-semibold uppercase leading-[1.08] tracking-[-0.01em] text-[#09220b] [font-variant-numeric:lining-nums] md:mt-[2.8vw] md:text-[4.8vw]">
+          <h2 className="mt-4 font-[family-name:var(--font-cormorant)] text-[28px] font-semibold uppercase leading-[1.08] tracking-[-0.01em] text-[#09220b] [font-variant-numeric:lining-nums] sm:text-4xl md:mt-[2.8vw] md:text-[4.8vw]">
             6 NATIONAL AWARDS
           </h2>
 
-          <h3 className="mt-3 font-[family-name:var(--font-cormorant)] text-4xl font-semibold uppercase leading-[1.08] tracking-[-0.01em] text-[#09220b] [font-variant-numeric:lining-nums] md:mt-[1.6vw] md:text-[4.8vw]">
+          <h3 className="mt-2 font-[family-name:var(--font-cormorant)] text-[28px] font-semibold uppercase leading-[1.08] tracking-[-0.01em] text-[#09220b] [font-variant-numeric:lining-nums] sm:text-4xl md:mt-[1.6vw] md:text-[4.8vw]">
             54 YEARS OF MUSICAL JOURNEY
           </h3>
 
-          <p className="mt-3 font-[family-name:var(--font-cormorant)] text-4xl font-semibold uppercase leading-[1.08] tracking-[-0.01em] text-[#09220b] [font-variant-numeric:lining-nums] md:mt-[1.6vw] md:text-[4.8vw]">
+          <p className="mt-2 font-[family-name:var(--font-cormorant)] text-[28px] font-semibold uppercase leading-[1.08] tracking-[-0.01em] text-[#09220b] [font-variant-numeric:lining-nums] sm:text-4xl md:mt-[1.6vw] md:text-[4.8vw]">
             40,000+ SONGS ALBUMS
           </p>
         </div>
 
         {/* Bottom-left description & button aligned under 40,000+ */}
-        <div className="relative z-20 mt-10 text-left md:absolute md:left-[22.7vw] md:top-[42.5vw] md:mt-0 md:w-[22vw]">
+        <div className="relative z-20 mt-8 text-center md:absolute md:left-[22.7vw] md:top-[42.5vw] md:mt-0 md:w-[22vw] md:text-left">
           <p className="font-[family-name:var(--font-dm-sans)] text-[15px] font-normal leading-[1.35] text-[#111111] md:text-[1.12vw]">
             Recognised for a lifetime of extraordinary contributions.
           </p>
@@ -398,7 +426,7 @@ export default function Home() {
           FOUNDATION INTRODUCTION
         </p>
 
-        <h2 className="mx-auto mt-5 font-[family-name:var(--font-cormorant)] text-4xl font-normal uppercase leading-[1.08] tracking-[-0.01em] text-white md:mt-[2.4vw] md:text-[4.6vw]">
+        <h2 className="mx-auto mt-4 font-[family-name:var(--font-cormorant)] text-[28px] font-normal uppercase leading-[1.1] tracking-[-0.01em] text-white sm:text-4xl md:mt-[2.4vw] md:text-[4.6vw] md:leading-[1.08]">
           HIS LEGACY LIVES ON THROUGH
           <br />
           THE <span className="italic text-[#f7c873]">LIVES WE TOUCH</span> AND THE
@@ -423,9 +451,9 @@ export default function Home() {
           </button>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 gap-4 md:-mx-[19.5vw] md:mt-[5.2vw] md:grid-cols-5 md:gap-[2.8vw]">
+        <div className="mt-10 flex gap-3 overflow-x-auto pb-2 md:mt-[5.2vw] md:-mx-[19.5vw] md:grid md:grid-cols-5 md:gap-[2.8vw] md:overflow-visible md:pb-0">
           {legacyImages.map((image, index) => (
-            <div key={image} className="relative aspect-square w-full">
+            <div key={image} className="relative aspect-square w-[68vw] shrink-0 sm:w-[44vw] md:w-full">
               <Image
                 src={`/images/${image}`}
                 alt={`SPB Foundation legacy photograph ${index + 1}`}
@@ -448,7 +476,7 @@ export default function Home() {
       </section>
 
       {/* UPCOMING EVENTS */}
-      <section className="relative overflow-hidden bg-[#fbf3e5] px-6 py-20 md:px-0 md:py-[7.8vw]">
+      <section className="relative overflow-hidden bg-[#fbf3e5] px-5 pb-24 pt-16 md:px-0 md:py-[7.8vw]">
         {/* Left tilted double-eighth note watermark */}
         <svg
           className="pointer-events-none absolute -left-[2%] top-[14%] h-[78%] w-[30%] text-[#f7ebd1]"
@@ -516,7 +544,7 @@ export default function Home() {
             UPCOMING EVENTS
           </p>
 
-          <h2 className="mx-auto mt-5 text-center font-[family-name:var(--font-cormorant)] text-4xl font-semibold uppercase leading-[1.12] tracking-[-0.01em] text-[#09220b] md:mt-[2.8vw] md:text-[4.25vw]">
+          <h2 className="mx-auto mt-4 text-center font-[family-name:var(--font-cormorant)] text-[28px] font-semibold uppercase leading-[1.12] tracking-[-0.01em] text-[#09220b] sm:text-4xl md:mt-[2.8vw] md:text-[4.25vw]">
             DISCOVER WHAT&apos;S NEXT IN OUR
             <br />
             JOURNEY AND BE PART
@@ -563,7 +591,7 @@ export default function Home() {
 
 
       {/* MEMBERSHIP */}
-      <section className="relative flex min-h-[480px] items-center justify-center overflow-hidden bg-[#0a1409] text-center text-white md:aspect-[1440/700] md:min-h-0">
+      <section className="relative flex min-h-[380px] items-center justify-center overflow-hidden bg-[#0a1409] py-16 text-center text-white sm:min-h-[440px] md:aspect-[1440/700] md:min-h-0 md:py-0">
         <Image
           src="/images/membership-bg.jpg"
           alt="S. P. Balasubrahmanyam"
@@ -596,7 +624,7 @@ export default function Home() {
             MEMBERSHIP
           </p>
 
-          <h2 className="mx-auto mt-5 font-[family-name:var(--font-cormorant)] text-4xl font-normal uppercase leading-[1.1] tracking-[-0.01em] text-white md:mt-[2.2vw] md:text-[4.6vw]">
+          <h2 className="mx-auto mt-4 font-[family-name:var(--font-cormorant)] text-[28px] font-normal uppercase leading-[1.1] tracking-[-0.01em] text-white sm:text-4xl md:mt-[2.2vw] md:text-[4.6vw]">
             A LITTLE EFFORT CAN MAKE A
             <br />
             LASTING DIFFERENCE.
