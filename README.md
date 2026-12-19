@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# S. P. Balasubrahmanyam | Official Tribute
+
+A tribute landing page dedicated to the legendary playback singer **S. P. Balasubrahmanyam** and the **SPB Fans Charitable Foundation (SPBCF)**.
+
+## Tech Stack
+
+- **Framework:** Next.js `16.5.2` (App Router)
+- **UI Library:** React `19.3.1`
+- **Styling:** Tailwind CSS `4.3.3`
+- **Fonts:** `Cormorant Garamond`, `DM Sans`, `Geist`, and `Geist Mono` (via `next/font/google`)
+- **Linting:** ESLint `^10` with `eslint-config-next`
+
+## Page Sections (`src/app/page.js`)
+
+1. **Header** — SPB signature logo, navigation links, and `Make Donation` / `Contact Us` buttons.
+2. **Hero** — Tagline (`THE JOURNEY OF A VOICE THAT LIVES ON`), full name heading, birth/remembrance dates, and 6-poster movie gallery (`movie-gallery.webp`).
+3. **Beloved Fans** — Stage photograph (`hero-spb.webp`) with torn-paper top edge (`torn-paper-top.png`) and SPB's gratitude message.
+4. **Chapter 1: Early Life & Beginnings** — Cream section with musical note watermarks, early-life portraits (`spb-young.webp`, `spb-early-life.webp`), and biography/foundation intro.
+5. **Awards & Achievements** — Framed grayscale award photographs and highlights (`6 National Awards`, `54 Years of Musical Journey`, `40,000+ Songs Albums`).
+6. **Foundation / Legacy** — Foundation introduction, CTA buttons, and 5-photo legacy strip (`legacy-1.webp` – `legacy-5.webp`).
+7. **Upcoming Events** — Musical note watermarks, event schedule rows (`A Musical Tribute`, `Educational Support Programme`, `Community Health Camp`), and bottom torn-paper edge (`torn-paper-bottom.png`).
+8. **Membership** — Tinted SPB background (`membership-bg.jpg`), top/bottom torn-paper edges, and `Become a Member` CTA.
+9. **Footer** — 5-column navigation/logo layout, copyright notice, social links, and `Go To Top` anchor.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies (if not already installed):
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the Next.js development server |
+| `npm run build` | Creates an optimized production build |
+| `npm run start` | Starts the production server after building |
+| `npm run lint` | Runs ESLint across the project |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+spb-website/
+├── public/
+│   └── images/          # Website photos, frames, logo, and torn-paper assets
+├── src/
+│   └── app/
+│       ├── globals.css  # Global styles and Tailwind CSS import
+│       ├── layout.js    # Root layout, metadata, and Google Font setup
+│       └── page.js      # Main landing page
+├── next.config.mjs      # Next.js configuration
+└── package.json         # Project dependencies and scripts
+```
